@@ -1,7 +1,7 @@
 <h1 align="center">pico-ducky</h1>
 
 <div align="center">
-  <strong>Make a cheap but powerful USB Rubber Ducky with a Raspberry Pi Pico</strong>
+  <strong>Make a cheap but powerful USB Rubber Ducky with a Raspberry Pi Pico 2W</strong>
 </div>
 
 <br />
@@ -16,254 +16,106 @@
 
 <br />
 
-## Quick Start Guide
-Install and have your USB Rubber Ducky working in less than 5 minutes.
+---
 
-1. Download the latest release from the [Releases](https://github.com/dbisu/pico-ducky/releases) page.
+## My Pico 2W Rubber Ducky 🦆
 
-2. Plug the device into a USB port while holding the boot button. It will show up as a removable media device named RPI-RP2.
+Welcome to my personal build of the Pico-Ducky! I used a Raspberry Pi Pico 2W to create this project. Below you'll find a simple guide to get started, along with some of my own setup photos and sample payloads.
 
-3. Install CircutlPython on the Pico or Pico W
+<br />
 
-If using a Pico board:
+<p align="center">
+    
+</p>
 
-Copy the adafruit-circuitpython-raspberry_pi_pico-en_US-9.2.1.uf2 file to the root of the Pico (RPI-RP2). The device will reboot and after a second or so, it will reconnect as CIRCUITPY.
+---
 
-If using a Pico W board:
+## 🚀 Quick Start Guide
 
-Copy the adafruit-circuitpython-raspberry_pi_pico_w-en_US-9.2.1.uf2 file to the root of the Pico (RPI-RP2). The device will reboot and after a second or so, it will reconnect as CIRCUITPY.  
+Get your USB Rubber Ducky working in just a few minutes! This guide is specifically for the **Raspberry Pi Pico 2W**.
 
-If using a Pico 2 board:
+1.  **Download the latest files**: Get the latest release from this repository.
+2.  **Enter boot mode**: Hold the `BOOTSEL` button on your Pico 2W while plugging it into a USB port on your computer. It will show up as a removable media device named `RPI-RP2`.
+3.  **Install CircuitPython**: Copy the `adafruit-circuitpython-raspberry_pi_pico2_w-en_US-9.2.1.uf2` file to the root of the `RPI-RP2` drive. Your device will reboot and reconnect as a `CIRCUITPY` drive.
+4.  **Copy the necessary files**:
+    * Copy the `lib` folder to the root of the `CIRCUITPY` drive.
+    * Copy all the `.py` files (`boot.py`, `duckyinpython.py`, `code.py`, `webapp.py`, `wsgiserver.py`) to the root of the `CIRCUITPY` drive.
+5.  **Add your payload**: Find a payload script and save it as `payload.dd` to the root of the `CIRCUITPY` drive.
+6.  **Ready to go!**: Unplug the device from your computer. The next time you plug it in, your payload will automatically run! 🎉
 
-Copy the adafruit-circuitpython-raspberry_pi_pico2-en_US-9.2.1.uf2 file to the root of the Pico (RPI-RP2). The device will reboot and after a second or so, it will reconnect as CIRCUITPY.
+---
 
-If using a Pico 2W board:
+## 🔒 Setup and USB Modes
 
-Copy the adafruit-circuitpython-raspberry_pi_pico2_w-en_US-9.2.1.uf2 file to the root of the Pico (RPI-RP2). The device will reboot and after a second or so, it will reconnect as CIRCUITPY.
+These are crucial for managing your Pico-Ducky and its payloads safely. You'll use a jumper wire to connect specific pins to activate these modes.
 
-4. Copy the lib folder to the root of the CIRCUITPY
+### Setup Mode (Stop the Payload)
 
-5. Copy *.py to the root of the CIRCUITPY
+To prevent the payload from executing when you plug in the Pico, you need to enter "setup mode." This allows you to safely edit files and change payloads on the device without affecting your own computer.
 
-6. Follow the instructions in README.md to enter setup mode
+**How to enter setup mode:**
+* **Step 1:** Grab a jumper wire.
+* **Step 2:** Connect pin 1 (`GP0`) to pin 3 (`GND`) with the jumper wire.
+* **Step 3:** Now, plug the device into your computer's USB port. It will show up as a `CIRCUITPY` drive, and the payload will **not** run.
 
-7. Copy your payload as payload.dd to the root of the CIRCUITPY
+The image below shows the pinout and the correct connection:
 
-8. Unplug the device from the USB port and remove the setup jumper.
+![Diagram showing how to connect a jumper wire for setup mode](images/setup-mode.png)
 
-Enjoy your Pico-Ducky.
+### USB Enable/Disable Mode (Stealth)
 
-## Setup mode
+By default, the Pico 2W is configured to not appear as a USB drive for stealth purposes. However, if you need to access it, you can use this mode.
 
-To edit the payload, enter setup mode by connecting the pin 1 (`GP0`) to pin 3 (`GND`), this will stop the pico-ducky from injecting the payload in your own machine.
-The easiest way to do so is by using a jumper wire between those pins as seen bellow.
+**How to enable USB drive mode:**
+* **Step 1:** While in setup mode (with the `GP0` to `GND` jumper connected), connect another jumper wire between pin 18 (`GND`) and pin 20 (`GPIO15`).
+* **Step 2:** With both jumpers connected, plug the device into your computer. It will now show up as a USB drive.
 
-![Setup mode with a jumper](images/setup-mode.png)
+**How to disable USB drive mode:**
+* Simply remove the jumper wire from pin 18 and pin 20. The Pico 2W will default back to its stealth mode.
 
-## USB enable/disable mode
+The image below shows the location of the pins you need to connect:
 
-If you need the pico-ducky to not show up as a USB mass storage device for stealth, follow these instructions.  
-- Enter setup mode.    
-- Copy your payload script to the pico-ducky.  
-- Disconnect the pico from your host PC.
-- Connect a jumper wire between pin 18 (`GND`) and pin 20 (`GPIO15`).  
-This will prevent the pico-ducky from showing up as a USB drive when plugged into the target computer.  
-- Remove the jumper and reconnect to your PC to reprogram.  
+![Diagram showing how to connect a jumper wire to enable/disable USB boot mode](images/usb-boot-mode.png)
 
-Pico: The default mode is USB mass storage enabled.   
-Pico W: The default mode is USB mass storage **disabled**  
+---
 
-![USB enable/disable mode](images/usb-boot-mode.png)
+## 📝 Example Payloads
 
+Here are a couple of simple Ducky Script payloads to get you started. Save your chosen script as `payload.dd`.
 
------
+### 1. Hello World!
 
-# Full Install Instructions
+This payload opens Notepad and types "Hello, World!".
 
-Install and have your USB Rubber Ducky working in less than 5 minutes.
-
-1. Clone the repo to get a local copy of the files. `git clone https://github.com/dbisu/pico-ducky.git`
-
-2. Download [CircuitPython for the Raspberry Pi Pico](https://circuitpython.org/board/raspberry_pi_pico/). *Updated to 9.2.1  
-   Download [CircuitPython for the Raspberry Pi Pico W](https://circuitpython.org/board/raspberry_pi_pico_w/). *Updated to 9.2.1
-   Download [CircuitPython for the Raspberry Pi Pico 2](https://circuitpython.org/board/raspberry_pi_pico2/). *Updated to 9.2.1  
-   Download [CircuitPython for the Raspberry Pi Pico 2W](https://circuitpython.org/board/raspberry_pi_pico2_w/). *Updated to 9.2.1
-
-3. Plug the device into a USB port while holding the boot button. It will show up as a removable media device named `RPI-RP2`.
-
-4. Copy the downloaded `.uf2` file to the root of the Pico (`RPI-RP2`). The device will reboot and after a second or so, it will reconnect as `CIRCUITPY`.
-
-5. Download `adafruit-circuitpython-bundle-9.x-mpy-YYYYMMDD.zip` [here](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/releases/latest) and extract it outside the device.
-
-6. Navigate to `lib` in the recently extracted folder and copy `adafruit_hid` to the `lib` folder on your Raspberry Pi Pico.
-
-7. Copy `adafruit_debouncer.mpy` and `adafruit_ticks.mpy` to the `lib` folder on your Raspberry Pi Pico.
-
-8. Copy `asyncio` to the `lib` folder on your Pico.
-
-9. Copy `adafruit_wsgi` to the `lib` folder on your Pico.
-
-10. Copy `boot.py` from your clone to the root of your Pico.
-
-11. Copy `duckyinpython.py`, `code.py`, `webapp.py`, `wsgiserver.py` to the root folder of the Pico.
-
-12. *For Pico W Only* Create the file `secrets.py` in the root of the Pico W. This contains the AP name and password to be created by the Pico W.  
-`secrets = { 'ssid' : "BadAPName", 'password' : "badpassword" }`
-
-13. Find a script [here](https://github.com/hak5/usbrubberducky-payloads) or [create your own one using Ducky Script](https://docs.hak5.org/hak5-usb-rubber-ducky/ducky-script-basics/hello-world) and save it as `payload.dd` in the Pico. Currently, pico-ducky only supports DuckyScript 1.0, and some of 3.0.
-
-14. Be careful, if your device isn't in [setup mode](#setup-mode), the device will reboot and after half a second, the script will run.
-
-15. **Please note:** by default Pico W will not show as a USB drive
-
-### Pico W Web Service
-The Pico W AP defaults to ip address `192.168.4.1`.  You should be able to find the webservice at `http://192.168.4.1:80`  
-
-The following endpoints are available on the webservice:
-```
-/
-/new
-/ducky
-/edit/<filename>
-/write/<filename>
-/run/<filename>
+```ducky
+DELAY 1000
+GUI r
+DELAY 500
+STRING notepad
+ENTER
+DELAY 1000
+STRING Hello, World!
+ENTER
 ```
 
-API endpoints
-```
-/api/run/<filenumber>
-```
+### 2. Fun with the Command Prompt
 
-## Setup mode
+This payload opens the command prompt and uses it to open a website.
 
-To edit the payload, enter setup mode by connecting the pin 1 (`GP0`) to pin 3 (`GND`), this will stop the pico-ducky from injecting the payload in your own machine.
-The easiest way to do so is by using a jumper wire between those pins as seen bellow.
-
-![Setup mode with a jumper](images/setup-mode.png)
-
-## USB enable/disable mode
-
-If you need the pico-ducky to not show up as a USB mass storage device for stealth, follow these instructions.  
-- Enter setup mode.    
-- Copy your payload script to the pico-ducky.  
-- Disconnect the pico from your host PC.
-- Connect a jumper wire between pin 18 (`GND`) and pin 20 (`GPIO15`).  
-This will prevent the pico-ducky from showing up as a USB drive when plugged into the target computer.  
-- Remove the jumper and reconnect to your PC to reprogram.  
-
-Pico: The default mode is USB mass storage enabled.   
-Pico W: The default mode is USB mass storage **disabled**  
-
-![USB enable/disable mode](images/usb-boot-mode.png)
-
-## Multiple payloads
-
-Multiple payloads can be stored on the Pico and Pico W.  
-To select a payload, ground one of these pins:
-- GP4 - payload.dd
-- GP5 - payload2.dd
-- GP10 - payload3.dd
-- GP11 - payload4.dd
-
-## Changing Keyboard Layouts
-
-Copied from [Neradoc/Circuitpython_Keyboard_Layouts](https://github.com/Neradoc/Circuitpython_Keyboard_Layouts/blob/main/PICODUCKY.md)  
-
-#### How to use one of these layouts with the pico-ducky repository.
-
-**Go to the [latest release page](https://github.com/Neradoc/Circuitpython_Keyboard_Layouts/releases/latest), look if your language is in the list.**
-
-#### If your language/layout is in the bundle
-
-Download the `py` zip, named `circuitpython-keyboard-layouts-py-XXXXXXXX.zip`
-
-**NOTE: You can use the mpy version targetting the version of Circuitpython that is on the device, but on Raspberry Pi Pico you don't need it - they only reduce file size and memory use on load, which the pico has plenty of.**
-
-#### If your language/layout is not in the bundle
-
-Try the online generator, it should get you a zip file with the bundles for yout language
-
-https://www.neradoc.me/layouts/
-
-#### Now you have a zip file
-
-#### Find your language/layout in the lib directory
-
-For a language `LANG`, copy the following files from the zip's `lib` folder to the `lib` directory of the board.  
-**DO NOT** modify the adafruit_hid directory. Your files go directly in `lib`.  
-**DO NOT** change the names or extensions of the files. Just pick the right ones.  
-Replace `LANG` with the letters for your language of choice.
-
-- `keyboard_layout_win_LANG.py`
-- `keycode_win_LANG.py`
-
-Don't forget to get [the adafruit_hid library](https://github.com/adafruit/Adafruit_CircuitPython_HID/releases/latest).
-
-This is what it should look like **if your language is French for example**.
-
-![CIRCUITPY drive screenshot](https://github.com/Neradoc/Circuitpython_Keyboard_Layouts/raw/main/docs/drive_pico_ducky.png)
-
-#### Modify the pico-ducky code to use your language file:
-
-At the start of the file comment out these lines:
-
-```py
-from adafruit_hid.keyboard_layout_us import KeyboardLayoutUS as KeyboardLayout
-from adafruit_hid.keycode import Keycode
+```ducky
+DELAY 1000
+GUI r
+DELAY 500
+STRING cmd
+ENTER
+DELAY 1000
+STRING start https://google.com
+ENTER
 ```
 
-Uncomment these lines:  
-*Replace `LANG` with the letters for your language of choice. The name must match the file (without the py or mpy extension).*
-```py
-from keyboard_layout_win_LANG import KeyboardLayout
-from keycode_win_LANG import Keycode
-```
+---
 
-##### Example:  Set to German Keyboard (WIN_DE)
+## 💖 Credit
 
-```py
-from keyboard_layout_win_de import KeyboardLayout
-from keycode_win_de import Keycode
-```
+This project is a personal implementation of the fantastic [pico-ducky](https://github.com/dbisu/pico-ducky) repository by dbisu. All core code and original guides were created by them. For more on Ducky Script syntax and examples, see [DuckyScript Info](https://dekunukem.github.io/duckyPad-Pro/doc/duckyscript_info.html).
 
-Copy the files keyboard_layout_win_de.mpy and keycode_win_de.mpy to the /lib folder on the Pico board
-```
-adafruit_hid/
-keyboard_layout_win_de.mpy
-keycode_win_de.mpy
-```
-
-
-
-## Useful links and resources
-
-### How to recover your Pico if it becomes corrupted or doesn't boot.
-
-[Reset Instructions](RESET.md)
-
-### Installation Tool
-
-[ryo-yamada](https://github.com/ryo-yamada) Created a tool to convert a blank RPi Pico to a ducky.  
-You can find the tool [here](https://github.com/ryo-yamada/PicoDuckyBuilder)
-
-### Docs
-
-[CircuitPython](https://circuitpython.readthedocs.io/en/6.3.x/README.html)
-
-[CircuitPython HID](https://learn.adafruit.com/circuitpython-essentials/circuitpython-hid-keyboard-and-mouse)
-
-[Ducky Script](https://github.com/hak5darren/USB-Rubber-Ducky/wiki/Duckyscript)
-
-### Video tutorials
-
-[pico-ducky tutorial by **NetworkChuck**](https://www.youtube.com/watch?v=e_f9p-_JWZw)
-
-[USB Rubber Ducky playlist by **Hak5**](https://www.youtube.com/playlist?list=PLW5y1tjAOzI0YaJslcjcI4zKI366tMBYk)
-
-[CircuitPython tutorial on the Raspberry Pi Pico by **DroneBot Workshop**](https://www.youtube.com/watch?v=07vG-_CcDG0)
-
-
-## Related Projects
-
-[Defcon31-ducky](https://github.com/iot-pwn/defcon31-ducky)  
-There are still a few of these available to purchase, US only.
